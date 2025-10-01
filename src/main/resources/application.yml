@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: dn-carga-formaciones
+
+  datasource:
+    url: jdbc:postgresql://localhost:5451/db_dn_formaciones
+    username: developer
+    password: root
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 10MB        # tamaño máximo por archivo
+      max-request-size: 10MB     # tamaño máximo de TODO el request (suma de partes)
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

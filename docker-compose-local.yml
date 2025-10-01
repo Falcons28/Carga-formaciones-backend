@@ -1,0 +1,38 @@
+services:
+  postgres_app:
+    image: postgres:15
+    container_name: db_dn_formaciones
+    restart: always
+    environment:
+      POSTGRES_DB: db_dn_formaciones
+      POSTGRES_USER: developer
+      POSTGRES_PASSWORD: root
+      TZ: America/Lima
+    ports:
+      - "5451:5432"
+    volumes:
+      - postgres_app_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U developer -d db_dn_formaciones"]
+      interval: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: pgadmin_dn_formaciones
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com   # correo para login
+      PGADMIN_DEFAULT_PASSWORD: admin          # contraseña para login
+      TZ: America/Lima
+    ports:
+      - "8100:80"   # accederás en http://localhost:8100
+    depends_on:
+      - postgres_app
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_app_data:
+  pgadmin_data:
